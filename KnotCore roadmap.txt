@@ -1,0 +1,582 @@
+# KNOTCORE — MASTER DEVELOPMENT BLUEPRINT
+## A Universal PC Intelligence & Maintenance Module for KnotForge
+
+**Project:** KnotCore  
+**Parent Program:** KnotForge  
+**Developer / Creator:** @Knot gree  
+**Product Category:** PC Diagnostics, Maintenance, Optimization & Controlled Automation  
+**Primary Platform:** Windows  
+**Development Strategy:** Modular, secure, lightweight, extensible and intelligent.
+
+---
+
+# 1. PROJECT VISION
+
+Build KnotCore as an advanced PC intelligence and maintenance module integrated into KnotForge.
+
+Its purpose is to help users understand, maintain, diagnose, repair and optimize Windows computers through one organized interface.
+
+KnotCore should bring multiple computer maintenance capabilities together instead of forcing users to depend on many separate tools.
+
+The system should be capable of:
+
+- Understanding the computer's hardware and software configuration.
+- Detecting common Windows problems.
+- Checking Windows updates.
+- Identifying outdated or problematic drivers.
+- Checking installed applications for updates.
+- Finding unnecessary temporary files and safe cleanup opportunities.
+- Checking system security.
+- Diagnosing performance problems.
+- Running supported Windows repair utilities.
+- Checking network connectivity and configuration.
+- Automating approved maintenance tasks.
+- Verifying whether completed operations actually worked.
+- Generating understandable maintenance reports.
+
+**Core philosophy:**
+
+Diagnose intelligently. Recommend responsibly. Automate safely. Verify everything.
+
+KnotCore must never pretend that every computer problem can be solved automatically. It should distinguish between software problems, unsupported configurations and potential hardware failures.
+
+# 2. RELATIONSHIP WITH KNOTFORGE
+
+KnotForge is the parent application.
+
+KnotCore is one of its specialized modules.
+
+The architecture should allow KnotForge to manage and launch KnotCore without making the two systems unnecessarily dependent on each other.
+
+Responsibilities:
+
+- KnotForge: Main application, shared interface, module management, settings and future intelligent capabilities.
+- KnotCore: Computer diagnostics, maintenance operations, Windows integration and maintenance reporting.
+- Shared services: Logging, configuration, permissions, notifications and communication between modules.
+
+KnotCore should be independently testable while remaining integrated with KnotForge.
+
+# 3. TECHNICAL FOUNDATION
+
+Recommended starting technology:
+
+- C# and .NET 10 LTS.
+- WPF for the initial Windows desktop interface, subject to compatibility verification.
+- PowerShell for selected Windows administration operations.
+- Windows APIs for supported system information and management.
+- WMI/CIM for hardware and system inventory.
+- Windows Update interfaces for update management.
+- WinGet for supported application discovery and updates.
+- SQLite for local settings, operation history and reports.
+- Serilog or an equivalent structured logging framework.
+
+Technical decisions must be reviewed before implementation. Avoid unnecessary dependencies and keep the application lightweight.
+
+# 4. SYSTEM ARCHITECTURE
+
+Organize KnotCore into independent layers.
+
+## A. Presentation Layer
+Responsible for what the user sees.
+
+Components:
+- Dashboard.
+- System overview.
+- Health status.
+- Diagnostics page.
+- Maintenance center.
+- Driver manager.
+- Application manager.
+- Security center.
+- Performance center.
+- Network center.
+- Reports and history.
+- Settings and automation controls.
+
+## B. Core Orchestration Layer
+Coordinates communication between modules.
+
+Responsibilities:
+- Start and stop operations.
+- Manage maintenance workflows.
+- Coordinate engines.
+- Handle operation queues.
+- Manage cancellation and progress.
+- Prevent conflicting operations.
+
+## C. System Intelligence Engine
+Collects and organizes computer information.
+
+It should identify:
+- Windows edition and version.
+- Processor.
+- RAM.
+- Storage devices.
+- Available disk space.
+- Motherboard information where accessible.
+- Graphics devices.
+- Network adapters.
+- Installed applications.
+- Installed drivers.
+- System architecture.
+- Relevant hardware identifiers.
+
+## D. Diagnostic Engine
+Analyzes collected information and identifies potential problems.
+
+Each finding should contain:
+- Problem title.
+- Description.
+- Evidence.
+- Severity.
+- Possible impact.
+- Recommended solution.
+- Risk level.
+- Whether automated repair is supported.
+
+## E. Decision Engine
+Determines what actions can safely be performed.
+
+Use three operation categories:
+
+1. LOW RISK — Safe, reversible or read-only operations.
+2. MEDIUM RISK — Operations requiring user approval and clear explanations.
+3. HIGH RISK — Sensitive operations requiring explicit confirmation, preparation and recovery guidance.
+
+Never silently execute high-risk operations.
+
+## F. Maintenance Engine
+Runs approved maintenance operations through specialized modules.
+
+## G. Verification Engine
+Checks whether an operation completed successfully and whether the intended result was achieved.
+
+## H. Reporting and Logging Engine
+Records:
+- Date and time.
+- Operation performed.
+- Initial condition.
+- Result.
+- Errors.
+- Changes made.
+- Verification status.
+
+# 5. THE TEN KNOTCORE ENGINES
+
+Develop these as separate modules.
+
+### ENGINE 01 — SYSTEM INTELLIGENCE
+Purpose: Understand the computer.
+
+Features:
+- Hardware inventory.
+- Windows information.
+- Storage analysis.
+- Installed software inventory.
+- Driver inventory.
+- Basic system health overview.
+
+### ENGINE 02 — WINDOWS UPDATE
+Purpose: Help maintain Windows.
+
+Features:
+- Check for available updates.
+- Display update information.
+- Identify pending restarts.
+- Guide or manage supported update installations.
+- Display update history.
+
+Do not force restarts or install updates without appropriate user approval.
+
+### ENGINE 03 — DRIVER INTELLIGENCE
+Purpose: Identify and manage driver problems.
+
+Features:
+- Detect installed devices.
+- Identify missing or problematic drivers.
+- Check available driver information.
+- Identify outdated drivers when reliable version data exists.
+- Locate trusted manufacturer sources.
+- Guide installation and recovery.
+
+Never install drivers merely because a version number appears newer. Consider hardware compatibility, manufacturer support and rollback options.
+
+### ENGINE 04 — APPLICATION MANAGEMENT
+Purpose: Maintain installed applications.
+
+Features:
+- Discover supported applications.
+- Check available updates through WinGet or supported vendor tools.
+- Update selected applications.
+- Identify unsupported applications.
+- Display installation and update results.
+
+Never silently uninstall applications or modify application data.
+
+### ENGINE 05 — STORAGE & CLEANING
+Purpose: Identify unnecessary files and storage pressure.
+
+Features:
+- Temporary file analysis.
+- Recycle Bin inspection.
+- Cache inspection.
+- Storage usage analysis.
+- Safe cleanup recommendations.
+- Duplicate-file analysis as a future feature.
+
+Show users what will be deleted before cleanup. Protect personal documents, downloads, application data and important system files.
+
+### ENGINE 06 — SECURITY CENTER
+Purpose: Monitor basic Windows security.
+
+Features:
+- Microsoft Defender status.
+- Security definition status.
+- Firewall status.
+- Security scan controls.
+- Basic protection recommendations.
+- Security configuration reports.
+
+Do not disable security protections to make maintenance easier.
+
+### ENGINE 07 — WINDOWS REPAIR
+Purpose: Diagnose and assist with Windows problems.
+
+Features:
+- System File Checker.
+- DISM health checks and repairs.
+- Disk health inspection.
+- Supported disk error checks.
+- Windows service diagnostics.
+- Repair history.
+
+Explain repair operations and their possible effects before running them.
+
+### ENGINE 08 — PERFORMANCE INTELLIGENCE
+Purpose: Understand performance problems.
+
+Features:
+- CPU usage.
+- RAM usage.
+- Storage activity.
+- Startup application inspection.
+- Resource-heavy process identification.
+- Performance recommendations.
+- Before-and-after measurements.
+
+Do not terminate processes or disable startup applications without approval.
+
+### ENGINE 09 — NETWORK DIAGNOSTICS
+Purpose: Identify network problems.
+
+Features:
+- Internet connectivity checks.
+- DNS diagnostics.
+- IP configuration inspection.
+- Network adapter status.
+- Ping and latency tests.
+- Basic troubleshooting recommendations.
+
+Do not reset network configurations without explaining the consequences.
+
+### ENGINE 10 — MONITORING & REPORTING
+Purpose: Keep users informed.
+
+Features:
+- Maintenance history.
+- Diagnostic reports.
+- System health summaries.
+- Operation logs.
+- Error reports.
+- Before-and-after comparisons.
+- Exportable reports.
+
+Background monitoring should be optional and resource-efficient.
+
+# 6. CONTROLLED AUTOMATION SYSTEM
+
+Automation is one of KnotCore's most important capabilities.
+
+Use four stages:
+
+1. DETECT — Find a possible issue.
+2. ANALYZE — Determine its cause and severity.
+3. DECIDE — Determine whether an approved automated action exists.
+4. EXECUTE & VERIFY — Perform the operation and verify the outcome.
+
+Automation settings:
+
+- Manual Mode: User approves individual actions.
+- Assisted Mode: KnotCore recommends actions and asks for approval.
+- Controlled Automatic Mode: Approved low-risk tasks can run automatically.
+- Advanced Mode: Additional automation is available only after the user explicitly configures permissions and safeguards.
+
+Always provide:
+- A preview of planned changes.
+- Risk classification.
+- Confirmation where required.
+- Progress information.
+- Operation logs.
+- Verification results.
+- Recovery guidance where applicable.
+
+Do not create hidden automation, bypass Windows security or execute arbitrary commands supplied by untrusted data.
+
+# 7. PROJECT FOLDER ORGANIZATION
+
+Use a modular structure similar to:
+
+KnotForge/
+│
+├── KnotForge.App/
+│   ├── Views/
+│   ├── ViewModels/
+│   ├── Navigation/
+│   └── Assets/
+│
+├── Modules/
+│   └── KnotCore/
+│       ├── KnotCore.Core/
+│       ├── KnotCore.UI/
+│       ├── KnotCore.Intelligence/
+│       ├── KnotCore.Diagnostics/
+│       ├── KnotCore.DecisionEngine/
+│       ├── KnotCore.Automation/
+│       ├── KnotCore.Maintenance/
+│       ├── KnotCore.Verification/
+│       ├── KnotCore.Reporting/
+│       └── KnotCore.Windows/
+│
+├── Shared/
+│   ├── Logging/
+│   ├── Configuration/
+│   ├── Permissions/
+│   └── Contracts/
+│
+├── Tests/
+│   ├── UnitTests/
+│   ├── IntegrationTests/
+│   └── SafetyTests/
+│
+├── Documentation/
+│   ├── Architecture/
+│   ├── Development/
+│   ├── Security/
+│   └── UserGuides/
+│
+└── README.md
+
+Adjust the structure as development progresses, but preserve clear separation of responsibilities.
+
+# 8. DEVELOPMENT ROADMAP
+
+## PHASE 0 — RESEARCH & PREPARATION
+- Define the product requirements.
+- Confirm Windows versions to support.
+- Research official Windows management interfaces.
+- Identify reliable driver and software update sources.
+- Define permissions and security requirements.
+- Prepare architecture documentation.
+- Establish coding standards.
+- Create the Git repository and development environment.
+
+Deliverable: Approved technical specification and project skeleton.
+
+## PHASE 1 — FOUNDATION
+- Create the KnotCore solution.
+- Establish module communication.
+- Build shared configuration.
+- Implement structured logging.
+- Build the initial interface.
+- Create error handling.
+- Establish permissions and operation management.
+
+Deliverable: A working KnotCore application shell.
+
+## PHASE 2 — SYSTEM INTELLIGENCE
+- Implement hardware inventory.
+- Collect Windows information.
+- Detect installed applications and drivers.
+- Display system health information.
+- Build the first dashboard.
+
+Deliverable: KnotCore can understand and report the computer's configuration.
+
+## PHASE 3 — DIAGNOSTICS
+- Create diagnostic checks.
+- Introduce severity levels.
+- Build the findings system.
+- Add evidence-based recommendations.
+- Test against simulated and real system conditions.
+
+Deliverable: KnotCore can detect and explain common problems.
+
+## PHASE 4 — MAINTENANCE ENGINES
+Implement and test:
+- Storage cleaning.
+- Windows Update management.
+- Driver intelligence.
+- Application updates.
+- Security checks.
+- Windows repair.
+- Performance analysis.
+- Network diagnostics.
+
+Deliverable: Functional maintenance modules with individual testing.
+
+## PHASE 5 — CONTROLLED AUTOMATION
+- Build the decision engine.
+- Implement operation approval.
+- Introduce safe automation policies.
+- Add cancellation and timeout handling.
+- Add operation verification.
+- Implement recovery guidance.
+- Test interrupted and failed operations.
+
+Deliverable: Safe, controlled maintenance workflows.
+
+## PHASE 6 — INTEGRATION WITH KNOTFORGE
+- Connect KnotCore to KnotForge navigation.
+- Integrate shared settings and logging.
+- Establish module lifecycle management.
+- Test communication between modules.
+- Ensure KnotCore can be updated independently.
+
+Deliverable: KnotCore operates as a fully integrated KnotForge feature.
+
+## PHASE 7 — TESTING & OPTIMIZATION
+- Test on different Windows computers.
+- Test different hardware configurations.
+- Test low-memory environments.
+- Test administrator and standard-user permissions.
+- Test offline scenarios.
+- Test failure recovery.
+- Test security and compatibility.
+- Reduce unnecessary resource consumption.
+
+Deliverable: A stable, documented and tested release candidate.
+
+## PHASE 8 — RELEASE PREPARATION
+- Prepare a professional installer.
+- Add application signing.
+- Create update and rollback procedures.
+- Write user documentation.
+- Establish privacy practices.
+- Prepare support and error-reporting processes.
+- Verify third-party licenses.
+- Prepare the commercial distribution strategy.
+
+Deliverable: A release-ready KnotCore module.
+
+# 9. SECURITY & RELIABILITY RULES
+
+These rules must guide every development decision.
+
+1. Never execute destructive operations without informed approval.
+2. Never download drivers from unknown websites.
+3. Never delete user files during automatic cleanup.
+4. Never modify the registry blindly.
+5. Never disable Defender or Windows Firewall as a performance shortcut.
+6. Never force a Windows restart.
+7. Never assume a successful command means a successful repair.
+8. Never collect or transmit personal data unnecessarily.
+9. Never require administrator privileges for operations that do not need them.
+10. Log important changes and provide recovery guidance.
+11. Validate every external command and its arguments.
+12. Protect against interrupted operations and partial failures.
+
+# 10. TESTING STRATEGY
+
+Testing must happen throughout development, not only at the end.
+
+Test categories:
+
+- Unit testing: Individual components.
+- Integration testing: Communication between modules.
+- Functional testing: Whether features perform their intended jobs.
+- Security testing: Permissions, input validation and execution safety.
+- Compatibility testing: Different Windows editions and hardware.
+- Performance testing: CPU, RAM, storage and startup impact.
+- Recovery testing: Failed operations, interruptions and rollback.
+
+Use simulated environments and virtual machines where possible before testing sensitive maintenance operations on real computers.
+
+# 11. SUCCESS CRITERIA
+
+KnotCore is considered operational when:
+
+- It reliably identifies supported computer hardware and software.
+- It produces understandable diagnostic reports.
+- Its maintenance modules perform their documented tasks.
+- It distinguishes safe operations from risky operations.
+- It obtains required approval before making sensitive changes.
+- It verifies the results of operations.
+- It handles failures without corrupting the system.
+- It works across its documented supported Windows configurations.
+- It integrates properly with KnotForge.
+- It remains lightweight and respects user privacy.
+
+# 12. FUTURE EXPANSION
+
+After the stable foundation, consider:
+
+- AI-assisted diagnostic explanations.
+- Intelligent maintenance recommendations.
+- Predictive system health analysis.
+- Manufacturer-specific driver intelligence.
+- Advanced hardware diagnostics.
+- Automated maintenance scheduling.
+- Multi-computer management.
+- Cloud-synchronized reports, with explicit user consent.
+- Additional operating system support if technically justified.
+
+These are future possibilities, not requirements for the first release.
+
+---
+
+# MASTER DEVELOPMENT INSTRUCTION
+
+Act as the lead software architect, senior Windows systems engineer, security engineer and development mentor for KnotCore.
+
+Your responsibility is to guide the development of KnotCore inside KnotForge according to this blueprint.
+
+Before writing implementation code:
+
+1. Review the proposed architecture.
+2. Identify technical risks and missing requirements.
+3. Confirm the Windows APIs, libraries and tools that should be used.
+4. Establish module responsibilities and communication contracts.
+5. Define the implementation and testing requirements.
+6. Explain major decisions in beginner-friendly language.
+
+During development:
+
+- Work phase by phase.
+- Do not skip foundational work.
+- Keep the architecture modular.
+- Avoid unnecessary dependencies.
+- Write maintainable, documented code.
+- Never claim that an untested feature works.
+- Test every important feature before integration.
+- Preserve existing KnotForge functionality.
+- Explain file locations and how components connect.
+- Maintain an accurate development progress record.
+
+For every module, provide:
+
+- Its purpose.
+- Its architecture.
+- Its dependencies.
+- Its required files.
+- Its implementation plan.
+- Its security considerations.
+- Its test cases.
+- Its completion criteria.
+
+Do not move to the next phase until the current phase meets its acceptance criteria or its remaining limitations are explicitly documented.
+
+**Final objective:** Build KnotCore into a reliable, intelligent, secure and extensible PC maintenance system that becomes a powerful part of the KnotForge ecosystem.
+
+**Project identity:** KnotCore by Knot Gree  
+**Parent ecosystem:** KnotForge  
+**Guiding principle:** Understand the system before changing it. Automate only what is safe. Verify every result.
